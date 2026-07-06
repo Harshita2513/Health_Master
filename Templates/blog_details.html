@@ -224,6 +224,7 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
 </div>
 <div class="comments-area">
  <h4>05 Comments</h4>
+ {% for comment in comment %}
  <div class="comment-list">
   <div class="single-comment justify-content-between d-flex">
    <div class="user justify-content-between d-flex">
@@ -232,13 +233,12 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
    </div>
    <div class="desc">
      <p class="comment">
-      Multiply sea night grass fourth day sea lesser rule open subdue female fill which them
-      Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser
+      {{comment.comment}}
     </p>
     <div class="d-flex justify-content-between">
       <div class="d-flex align-items-center">
        <h5>
-        <a href="#">Emilly Blunt</a>
+        <a href="#">{{comment.name}}</a>
       </h5>
       <p class="date">December 4, 2017 at 3:12 pm </p>
     </div>
@@ -249,63 +249,18 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
 </div>
 </div>
 </div>
+   {% endfor %}
+
 </div>
-<div class="comment-list">
-  <div class="single-comment justify-content-between d-flex">
-   <div class="user justify-content-between d-flex">
-    <div class="thumb">
-     <img src="{% static 'assets/img/comment/comment_2.png' %}" alt="">
-   </div>
-   <div class="desc">
-     <p class="comment">
-      Multiply sea night grass fourth day sea lesser rule open subdue female fill which them
-      Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser
-    </p>
-    <div class="d-flex justify-content-between">
-      <div class="d-flex align-items-center">
-       <h5>
-        <a href="#">Emilly Blunt</a>
-      </h5>
-      <p class="date">December 4, 2017 at 3:12 pm </p>
-    </div>
-    <div class="reply-btn">
-     <a href="#" class="btn-reply text-uppercase">reply</a>
-   </div>
- </div>
+
+
 </div>
-</div>
-</div>
-</div>
-<div class="comment-list">
-  <div class="single-comment justify-content-between d-flex">
-   <div class="user justify-content-between d-flex">
-    <div class="thumb">
-     <img src="{% static 'assets/img/comment/comment_3.png' %}" alt="">
-   </div>
-   <div class="desc">
-     <p class="comment">
-      Multiply sea night grass fourth day sea lesser rule open subdue female fill which them
-      Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser
-    </p>
-    <div class="d-flex justify-content-between">
-      <div class="d-flex align-items-center">
-       <h5>
-        <a href="#">Emilly Blunt</a>
-      </h5>
-      <p class="date">December 4, 2017 at 3:12 pm </p>
-    </div>
-    <div class="reply-btn">
-     <a href="#" class="btn-reply text-uppercase">reply</a>
-   </div>
- </div>
-</div>
-</div>
-</div>
-</div>
-</div>
+{% if user.is_authenticated %}
 <div class="comment-form">
  <h4>Leave a Reply</h4>
- <form class="form-contact comment_form" action="#" id="commentForm">
+ <form class="form-contact comment_form" action="comment" id="commentForm" method="post">
+        {% csrf_token %}
+
   <div class="row">
    <div class="col-12">
     <div class="form-group">
@@ -335,6 +290,7 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
 </form>
 </div>
 </div>
+{% endif %}
 <div class="col-lg-4">
   <div class="blog_right_sidebar">
    <aside class="single_sidebar_widget search_widget">

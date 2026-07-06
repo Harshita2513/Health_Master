@@ -9,7 +9,23 @@ class Service(models.Model) :
 class Service_Customer(models.Model):
     name = models.CharField(max_length=50)
     phoneno = models.CharField(max_length=11)
-    date = models.DateField(default=now)
+    date = models.DateField(default=now())
     people = models.IntegerField(default=1)
     service = models.ForeignKey(Service, on_delete=models.CASCADE)
     message = models.TextField(default=None)
+
+class Blog(models.Model) :
+    title = models.CharField(max_length=100)
+    desc = models.TextField()
+    date = models.DateField(default=now())
+    content_type = models.CharField(max_length=50)
+    image = models.ImageField(upload_to='blog')
+    article = models.TextField()
+    notes = models.TextField()
+
+class Comment(models.Model) :
+    name = models.CharField(max_length=50)
+    email = models.EmailField()
+    website = models.TextField(default=None)
+    comment = models.TextField()
+

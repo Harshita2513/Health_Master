@@ -38,9 +38,10 @@ def register(request) :
                 # user.save()
 
                 print("User saved successfully")
-                messages.success(request, "Customer booked successfully")
+                
+                messages.success(request, "Now, you can login... :)")
 
-                return render(request, "register.html", {'users' : user})
+                return render(request, "login.html", {'users' : user})
         else:
             messages.info(request, "Password didn't match")
             return redirect("register")
