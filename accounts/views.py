@@ -34,7 +34,6 @@ def register(request) :
                 Customer.objects.create(
                     user = user,
                     name=name,
-
                 )
                 # user.save()
 

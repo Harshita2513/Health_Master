@@ -57,7 +57,7 @@
                                 <div class="main-menu f-right d-none d-lg-block">
                                     <nav> 
                                         <ul id="navigation">
-                                            <li><a href="">Home</a></li>
+                                            <li><a href="/">Home</a></li>
                                             <li><a href="about">About</a></li>
                                             <li><a href="service">Services</a></li>
                                             <li><a href="blog">Blog</a>
@@ -133,48 +133,43 @@
         </div>
     </section>
     <!--? Services Area Start -->
+
     <div class="service-area">
+
         <div class="container">
+
             <div class="row">
+    {% for service in service %}
+
                 <div class="col-lg-4 col-md-6 col-sm-6">
+
                     <div class="single-cat text-center mb-50">
                         <div class="cat-icon">
                             <img src="{% static 'assets/img/icon/services1.svg' %}" alt="">
                         </div>
                         <div class="cat-cap">
-                            <h5><a href="services.html">Physical Activity</a></h5>
-                            <p>Praesent porttitor, nulla vitae  posuere iaculis, arcu nisl dignissim dolor, a pretium mi  sem ut ipsum.</p>
-                            <a href="services.html" class="plus-btn"><i class="ti-plus"></i></a>
+                            {% if user.is_authenticated %}
+                            <h5><a href="{% url 'service_register' service.id %}">{{service.title}}</a></h5>
+                            {% else %}
+                            <h5><a href="user">{{service.title}}</a></h5>
+                            {% endif %}
+                            <p>{{service.desc}}</p>
+                             {% if user.is_authenticated %}
+                            <a href="{% url 'service_register' service.id %}" class="plus-btn"><i class="ti-plus"></i></a>
+
+                            {% else %}
+                           <a href="user" class="plus-btn"><i class="ti-plus"></i></a>
+
+                            {% endif %}
+                            <!-- <a href="service" class="plus-btn"><i class="ti-plus"></i></a> -->
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cat text-center mb-50">
-                        <div class="cat-icon">
-                            <img src="{% static 'assets/img/icon/services2.svg' %}" alt="">
-                        </div>
-                        <div class="cat-cap">
-                            <h5><a href="services.html">Physical Activity</a></h5>
-                            <p>Praesent porttitor, nulla vitae  posuere iaculis, arcu nisl dignissim dolor, a pretium mi  sem ut ipsum.</p>
-                            <a href="services.html" class="plus-btn"><i class="ti-plus"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cat text-center mb-50">
-                        <div class="cat-icon">
-                            <img src="{% static 'assets/img/icon/services3.svg' %}" alt="">
-                        </div>
-                        <div class="cat-cap">
-                            <h5><a href="services.html">Physical Activity</a></h5>
-                            <p>Praesent porttitor, nulla vitae  posuere iaculis, arcu nisl dignissim dolor, a pretium mi  sem ut ipsum.</p>
-                            <a href="services.html" class="plus-btn"><i class="ti-plus"></i></a>
-                        </div>
-                    </div>
-                </div>
+        {% endfor %}
             </div>
         </div>
     </div>
+
     <!-- Services Area End -->
     <!--? video_start -->
     <div class="container pt-40">
@@ -286,10 +281,10 @@
                                             <nav> 
                                                 <ul>
                                                     <li><a href="">Home</a></li>
-                                                    <li><a href="about.html">About</a></li>
-                                                    <li><a href="services.html">Services</a></li>
+                                                    <li><a href="about">About</a></li>
+                                                    <li><a href="service">Services</a></li>
                                                     <li><a href="blog">Blog</a></li>
-                                                    <li><a href="contact.html">Contact</a></li>
+                                                    <li><a href="contact">Contact</a></li>
                                                 </ul>
                                             </nav>
                                         </div>

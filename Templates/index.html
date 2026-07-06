@@ -71,7 +71,7 @@
                                     </nav>
                                 </div>
                                 {% if user.is_authenticated %}
-                                <div class="header-right-btn f-right d-none d-lg-block ml-15">Hello, {{user.name}}</div>
+                                <div class="header-right-btn f-right d-none d-lg-block ml-15"><h3>Hello, {{user.name}}</h3></div>
                                 <div class="header-right-btn f-right d-none d-lg-block ml-15">
                                     <a href="logout" class="btn header-btn">Logout</a>
                                 </div>               
@@ -366,7 +366,16 @@
                             <h2>100% satisfaction guaranteed.</h2>
                         </div>
                         <p>Almost before we knew it, we had left the ground</p>
-                        <a href="about.html" class="border-btn">Make an Appointment</a>
+                          {% if user.is_authenticated %}
+                                <p class="header-right-btn f-right d-none d-lg-block ml-15"><h2>Hello, {{user.customer.name}}</h2></p>
+                                <div class="header-right-btn f-right d-none d-lg-block ml-15">
+                                    <a href="logout" class="border-btn">Logout</a>
+                                </div>               
+                                {% else %}
+                                <div class="header-right-btn f-right d-none d-lg-block ml-15">
+                        <a href="user" class="border-btn">Make an Appointment</a>
+                                </div>
+                                {% endif %}
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-12">
