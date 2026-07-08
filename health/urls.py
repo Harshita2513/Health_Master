@@ -6,10 +6,10 @@ urlpatterns =[
     path('',views.index, name='index'),
     path('service', views.service, name='service'),
     path('blog', views.blog, name='blog'),
-    path('blog_details', views.blog_details, name='blog_details'),
+    path('blog_details/<int:id>', views.blog_details, name='blog_details'),
     path('contact', views.contact, name='contact'),
     path('about', views.about, name='about'),
     path('service_register/<int:service_id>', views.service_register, name='service_register'),
-    path('comment', views.comment, name='comment'),
+    # path('comment', views.comment, name='comment'),
 ]
 urlpatterns = urlpatterns + static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

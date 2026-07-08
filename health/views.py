@@ -11,9 +11,27 @@ def blog(request) :
     blogg = Blog.objects.all()
     return render(request, 'blog.html', {'blog' : blogg})
 
-def blog_details(request) :
-    return render(request, 'blog_details.html')
+def blog_details(request, id):
+    blog = get_object_or_404(Blog, id=id)
 
+    if request.method == "POST":
+        Comment.objects.create(
+            blog=blog,
+            name=request.POST['name'],
+            email=request.POST['email'],
+            website=request.POST['website'],
+            comment=request.POST['comment'],
+        )
+
+        messages.success(request, "Comment added successfully.")
+        return redirect('blog_details', id=id)
+
+    comments = Comment.objects.filter(blog=blog).order_by('-time')
+
+    return render(request, "blog_details.html", {
+        "blogs": blog,
+        "comment": comments,
+    })
 def about(request) :
     return render(request, 'about.html')
 def contact(request) :
@@ -52,8 +70,7 @@ def service_register(request, service_id) :
 #     blogg = Blog.objects.all()
 #     return render(request, 'blog.html', {'blog' : blogg})
 
-def comment(request) :
-    comments = Comment.objects.all()
+# def comment(request) :
     # if request.method == 'POST' :
     #     name = request.POST['name']
     #     email = request.POST['email']
@@ -68,12 +85,10 @@ def comment(request) :
     #     )
     #     messages.success(request, "Comment added")
 
-    return render(request, "blog_details.html", {'comment' : comments})
-    # else :
-    #     return render(request, "blog_details.html")
-
-'''
-The main problem is your flow. Right now you have **two different views**:
+# def blog_details(request) :
+#     return redirect('')
+# else :
+""" The main problem is your flow. Right now you have **two different views**:
 
 * `/blog_details` → displays the blog page.
 * `/comment` → displays comments.
@@ -240,5 +255,4 @@ has nothing to iterate over.
 ---
 
 **I recommend the first approach** (handling POST in `blog_details` and removing the separate `comment` view). It's the standard Django pattern and keeps everything related to the blog details page in one place.
-
-'''
+"""

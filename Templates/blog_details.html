@@ -24,6 +24,9 @@
 
 <body>
  <!--? Preloader Start -->
+ <!-- <h1>{{ blogs }}</h1>
+<h2>{{ blogs.id }}</h2>
+<h2>{{ blogs.title }}</h2> -->
  <div id="preloader-active">
   <div class="preloader d-flex align-items-center justify-content-center">
     <div class="preloader-inner position-relative">
@@ -53,13 +56,13 @@
               <div class="main-menu f-right d-none d-lg-block">
                 <nav> 
                   <ul id="navigation">
-                    <li><a href="index">Home</a></li>
-                    <li><a href="about">About</a></li>
-                    <li><a href="services">Services</a></li>
-                    <li><a href="blog">Blog</a>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/services">Services</a></li>
+                    <li><a href="/blog">Blog</a>
                       <ul class="submenu">
-                        <li><a href="blog">Blog</a></li>
-                        <li><a href="blog_details">Blog Details</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/blog_details">Blog Details</a></li>
                         <li><a href="elements">Element</a></li>
                       </ul>
                     </li>
@@ -109,50 +112,33 @@
  <div class="container">
   <div class="row">
    <div class="col-lg-8 posts-list">
+
     <div class="single-post">
+
      <div class="feature-img">
-      <img class="img-fluid" src="{% static 'assets/img/blog/single_blog_1.png' %}" alt="">
+      <img class="img-fluid" src="{{blogs.image.url}}" alt="">
     </div>
     <div class="blog_details">
-      <h2 style="color: #2d2d2d;">Second divided from form fish beast made every of seas
-       all gathered us saying he our
+      <h2 style="color: #2d2d2d;"> {{blogs.title}}
      </h2>
      <ul class="blog-info-link mt-3 mb-4">
-       <li><a href="#"><i class="fa fa-user"></i> Travel, Lifestyle</a></li>
+       <li><a href="#"><i class="fa fa-user"></i>{{blogs.content_type}}</a></li>
        <li><a href="#"><i class="fa fa-comments"></i> 03 Comments</a></li>
      </ul>
      <p class="excert">
-       MCSE boot camps have its supporters and its detractors. Some people do not understand why you
-       should have to spend money on boot camp when you can get the MCSE study materials yourself at a
-       fraction of the camp price. However, who has the willpower
-     </p>
-     <p>
-       MCSE boot camps have its supporters and its detractors. Some people do not understand why you
-       should have to spend money on boot camp when you can get the MCSE study materials yourself at a
-       fraction of the camp price. However, who has the willpower to actually sit through a
-       self-imposed MCSE training. who has the willpower to actually
+       {{blogs.desc}}
      </p>
      <div class="quote-wrapper">
        <div class="quotes">
-        MCSE boot camps have its supporters and its detractors. Some people do not understand why you
-        should have to spend money on boot camp when you can get the MCSE study materials yourself at
-        a fraction of the camp price. However, who has the willpower to actually sit through a
-        self-imposed MCSE training.
+        {{blogs.desc}}
       </div>
     </div>
     <p>
-     MCSE boot camps have its supporters and its detractors. Some people do not understand why you
-     should have to spend money on boot camp when you can get the MCSE study materials yourself at a
-     fraction of the camp price. However, who has the willpower
-   </p>
-   <p>
-     MCSE boot camps have its supporters and its detractors. Some people do not understand why you
-     should have to spend money on boot camp when you can get the MCSE study materials yourself at a
-     fraction of the camp price. However, who has the willpower to actually sit through a
-     self-imposed MCSE training. who has the willpower to actually
+     {{blogs.article}}
    </p>
  </div>
 </div>
+
 <div class="navigation-top">
  <div class="d-sm-flex justify-content-between text-center">
   <p class="like-info"><span class="align-middle"><i class="fa fa-heart"></i></span> Lily and 4
@@ -229,18 +215,19 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
   <div class="single-comment justify-content-between d-flex">
    <div class="user justify-content-between d-flex">
     <div class="thumb">
-     <img src="{% static 'assets/img/comment/comment_1.png' %}" alt="">
+     <img src="{% static 'assets/img/comment/comment_4.jpg' %}" alt="">
+      
    </div>
    <div class="desc">
      <p class="comment">
-      {{comment.comment}}
+      {{comment.name}}
     </p>
     <div class="d-flex justify-content-between">
       <div class="d-flex align-items-center">
-       <h5>
-        <a href="#">{{comment.name}}</a>
-      </h5>
-      <p class="date">December 4, 2017 at 3:12 pm </p>
+       <h6>
+        <a href="#">{{comment.comment}}</a>
+      </h6>
+      <p class="date">{{comment.time}} </p>
     </div>
     <div class="reply-btn">
      <a href="#" class="btn-reply text-uppercase">reply</a>
@@ -258,7 +245,7 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
 {% if user.is_authenticated %}
 <div class="comment-form">
  <h4>Leave a Reply</h4>
- <form class="form-contact comment_form" action="comment" id="commentForm" method="post">
+ <form class="form-contact comment_form" action="{% url 'blog_details' blogs.id %}" id="commentForm" method="post">
         {% csrf_token %}
 
   <div class="row">

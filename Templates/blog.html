@@ -130,7 +130,7 @@
                                 </a>
                             </div>
                             <div class="blog_details">
-                                <a class="d-inline-block" href="blog_details">
+                                <a class="d-inline-block" href="{% url 'blog_details' blogs.id %}">
                                     <h2 class="blog-head" style="color: #2d2d2d;">{{blogs.title}}</h2>
                                 </a>
                                 <p>{{blogs.desc}}</p>
@@ -308,7 +308,7 @@
                             <div class="media post_item">
                                 <img src="{% static 'assets/img/post/post_1.png' %}" alt="post">
                                 <div class="media-body">
-                                    <a href="blog_details.html">
+                                    <a href="#">
                                         <h3 style="color: #2d2d2d;">From life was you fish...</h3>
                                     </a>
                                     <p>January 12, 2019</p>
@@ -317,7 +317,7 @@
                             <div class="media post_item">
                                 <img src="{% static 'assets/img/post/post_2.png' %}" alt="post">
                                 <div class="media-body">
-                                    <a href="blog_details.html">
+                                    <a href="#">
                                         <h3 style="color: #2d2d2d;">The Amazing Hubble</h3>
                                     </a>
                                     <p>02 Hours ago</p>
@@ -335,7 +335,7 @@
                             <div class="media post_item">
                                 <img src="{% static 'assets/img/post/post_4.png' %}" alt="post">
                                 <div class="media-body">
-                                    <a href="blog_details.html">
+                                    <a href="#">
                                         <h3 style="color: #2d2d2d;">Asteroids telescope</h3>
                                     </a>
                                     <p>01 Hours ago</p>

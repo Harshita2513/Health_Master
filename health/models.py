@@ -24,8 +24,16 @@ class Blog(models.Model) :
     notes = models.TextField()
 
 class Comment(models.Model) :
+    blog = models.ForeignKey(Blog, on_delete=models.CASCADE,
+    related_name='comments',
+    null=True,
+    blank=True)
     name = models.CharField(max_length=50)
     email = models.EmailField()
     website = models.TextField(default=None)
     comment = models.TextField()
+    time = models.DateTimeField(default=now())
 
+    def __str__(self):
+        return self.name
+    
