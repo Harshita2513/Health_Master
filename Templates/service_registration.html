@@ -1,26 +1,102 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
+    <title>Book Appointment | Health Master</title>
+
+    <link rel="stylesheet" href="{% static 'service_register.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
-    <form action="{% url 'service_register' service.id %}" method="post">
-        {% csrf_token %}
-         <input type="text" name="name" placeholder="Your name"> <br>
-        <!-- <input type="email" name="email" placeholder="Enter Email id"> <br> -->
-        <input type="tel" name="phoneno" placeholder="Enter mobile no"><br>
-        <input type="date" name="date" placeholder=""> <br>
-        <!-- <input type="time" name="time" placeholder=""> <br> -->
-        <input type="number" name="people" placeholder="No. of people"><br>
-        <input type="text" name="message" placeholder="Your message"><br>
-        <input type="submit">
-    </form>
-    <div>
-    {% for mssg in messages %}
-    <h2>{{mssg}}</h2>
-    {% endfor %}
+
+<div class="container">
+
+    <!-- Left Side -->
+
+    <div class="left">
+
+        <h1>Book Your Appointment</h1>
+
+        <p>
+            Schedule your healthcare appointment in just a few clicks.
+            Our experienced doctors are ready to provide quality care.
+        </p>
+
+        <img src="{% static 'doctor.jpg' %}" alt="Doctor">
+
+    </div>
+
+
+    <!-- Right Side -->
+
+    <div class="right">
+
+        <form action="{% url 'service_register' service.id %}" method="POST">
+
+            {% csrf_token %}
+
+            <h2>Appointment Form</h2>
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="name" placeholder="User Name" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" name="phoneno" placeholder="Mobile Number" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-calendar-days"></i>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-users"></i>
+                <input type="number" name="people" placeholder="Number of People" required>
+            </div>
+
+            <div class="input-box textarea">
+
+                <i class="fa-solid fa-notes-medical"></i>
+
+                <textarea
+                    name="message"
+                    rows="5"
+                    placeholder="Additional request..."></textarea>
+
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-calendar-check"></i>
+                Book Appointment
+            </button>
+
+        </form>
+
+        {% if messages %}
+        <div class="messages">
+
+            {% for mssg in messages %}
+                <div class="alert">
+                    {{ mssg }}
+                </div>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+    </div>
+
 </div>
+
 </body>
 </html>

@@ -1,20 +1,78 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User</title>
+    <title>Health Master | Welcome</title>
+
+    <link rel="stylesheet" href="{% static 'user.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
-    <div>
-        <h1>User Register</h1> <br>
-        <button type="submit">
-        <a href="register"> Register</a></button>
+
+<div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="container">
+
+    <div class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h1>Health Master</h1>
+        <p>Your Health, Our Priority</p>
     </div>
-    <div>
-        <h1>User Login</h1> <br>
-        <button type="submit">
-        <a href="login"> Login</a></button>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <h2>Create Account</h2>
+
+            <p>
+                Register yourself to book appointments,
+                manage your profile and access all healthcare
+                services.
+            </p>
+
+            <a href="{% url 'register' %}" class="btn">
+                Register
+            </a>
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon login">
+                <i class="fa-solid fa-right-to-bracket"></i>
+            </div>
+
+            <h2>Already Registered?</h2>
+
+            <p>
+                Login securely to access your appointments,
+                reports and personalized dashboard.
+            </p>
+
+            <a href="{% url 'login' %}" class="btn">
+                Login
+            </a>
+
+        </div>
+
     </div>
+
+</div>
+
 </body>
 </html>

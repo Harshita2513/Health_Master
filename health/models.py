@@ -5,6 +5,8 @@ from django.utils.timezone import now
 class Service(models.Model) :
     title = models.CharField(max_length=50)
     desc = models.TextField()
+    def __str__(self):
+        return self.title
 
 class Service_Customer(models.Model):
     name = models.CharField(max_length=50)
@@ -13,6 +15,8 @@ class Service_Customer(models.Model):
     people = models.IntegerField(default=1)
     service = models.ForeignKey(Service, on_delete=models.CASCADE)
     message = models.TextField(default=None)
+    def __str__(self):
+        return self.name
 
 class Blog(models.Model) :
     title = models.CharField(max_length=100)
@@ -22,6 +26,8 @@ class Blog(models.Model) :
     image = models.ImageField(upload_to='blog')
     article = models.TextField()
     notes = models.TextField()
+    def __str__(self):
+        return self.title
 
 class Comment(models.Model) :
     blog = models.ForeignKey(Blog, on_delete=models.CASCADE,
@@ -37,3 +43,7 @@ class Comment(models.Model) :
     def __str__(self):
         return self.name
     
+class NewsLetter(models.Model) :
+    email = models.EmailField()
+    def __str__(self):
+        return self.email

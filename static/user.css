@@ -1,0 +1,164 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#0f766e);
+    overflow:hidden;
+}
+
+.background span{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    animation:float 8s infinite ease-in-out;
+}
+
+.background span:nth-child(1){
+    width:280px;
+    height:280px;
+    background:#38bdf8;
+    top:-80px;
+    left:-80px;
+}
+
+.background span:nth-child(2){
+    width:350px;
+    height:350px;
+    background:#8b5cf6;
+    bottom:-120px;
+    right:-100px;
+}
+
+.background span:nth-child(3){
+    width:220px;
+    height:220px;
+    background:#14b8a6;
+    top:45%;
+    left:45%;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-25px);
+    }
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    position:relative;
+    z-index:5;
+}
+
+.logo{
+    text-align:center;
+    color:white;
+    margin-bottom:50px;
+}
+
+.logo i{
+    font-size:65px;
+    margin-bottom:15px;
+    color:#67e8f9;
+}
+
+.logo h1{
+    font-size:48px;
+    font-weight:700;
+}
+
+.logo p{
+    margin-top:10px;
+    color:#d1d5db;
+    font-size:18px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:360px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    color:white;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 25px 50px rgba(0,0,0,.35);
+}
+
+.icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    background:linear-gradient(135deg,#06b6d4,#3b82f6);
+    margin-bottom:25px;
+}
+
+.login{
+    background:linear-gradient(135deg,#8b5cf6,#ec4899);
+}
+
+.card h2{
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.card p{
+    color:#d1d5db;
+    line-height:1.7;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    width:100%;
+    padding:15px;
+    border-radius:50px;
+    background:white;
+    color:#0f172a;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#67e8f9;
+    color:#111827;
+}
+
+@media(max-width:900px){
+
+.logo h1{
+    font-size:38px;
+}
+
+.card{
+    width:100%;
+    max-width:380px;
+}
+
+}

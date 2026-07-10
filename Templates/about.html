@@ -60,19 +60,20 @@
                                             <li><a href="about">About</a></li>
                                             <li><a href="service">Services</a></li>
                                             <li><a href="blog">Blog</a>
-                                                <ul class="submenu">
-                                                    <li><a href="blog">Blog</a></li>
-                                                    <li><a href="blog_details">Blog Details</a></li>
-                                                    <li><a href="elements">Element</a></li>
-                                                </ul>
-                                            </li>
                                             <li><a href="contact">Contact</a></li>
                                         </ul>
                                     </nav>
                                 </div>
+                       {% if user.is_authenticated %}
+                                <div class="header-right-btn f-right d-none d-lg-block ml-15"><h3>Hello, {{user.username}}</h3></div>
                                 <div class="header-right-btn f-right d-none d-lg-block ml-15">
-                                    <a href="#" class="btn header-btn">Make an Appointment</a>
+                                    <a href="logout" class="btn header-btn">Logout</a>
+                                </div>               
+                                {% else %}
+                                <div class="header-right-btn f-right d-none d-lg-block ml-15">
+                                    <a href="user" class="btn header-btn">Make an Appointment</a>
                                 </div>
+                                {% endif %}
                             </div>
                         </div>   
                         <!-- Mobile Menu -->
@@ -97,7 +98,7 @@
                              <div class="hero-wrapper">
                                 <div class="hero__caption">
                                     <h1 data-animation="fadeInUp" data-delay=".3s">About</h1>
-                                    <p data-animation="fadeInUp" data-delay=".6s">Almost before we knew it, we<br> had left the ground</p>
+                                    <p data-animation="fadeInUp" data-delay=".6s">Together, we strive to build healthier communities through prevention, education, and excellence in healthcare.</p>
                                 </div>
                             </div>
                         </div>
@@ -118,8 +119,7 @@
                         </div>
                         <div class="cat-cap">
                             <h5><a href="#">Your daily meal plan</a></h5>
-                            <p>Praesent porttitor, nulla vitae posuere iaculis, arcu nisl dignissim dolor, a pretium mi 
-                            sem ut ipsum.</p>
+                            <p>Healthy eating plays a vital role in overall wellness. Our diet specialists create balanced meal plans tailored to your nutritional needs and health goals.</p>
                         </div>
                     </div>
                 </div>
@@ -130,8 +130,7 @@
                         </div>
                         <div class="cat-cap">
                             <h5><a href="#">Muscle Gain</a></h5>
-                            <p>Praesent porttitor, nulla vitae posuere iaculis, arcu nisl dignissim dolor, a pretium mi 
-                            sem ut ipsum.</p>
+                            <p>Build strength safely with proper nutrition, exercise guidance, and expert advice. Our personalized programs help you gain lean muscle while supporting overall health.</p>
                         </div>
                     </div>
                 </div>
@@ -142,8 +141,7 @@
                         </div>
                         <div class="cat-cap">
                             <h5><a href="#">Weight Loss</a></h5>
-                            <p>Praesent porttitor, nulla vitae posuere iaculis, arcu nisl dignissim dolor, a pretium mi 
-                            sem ut ipsum.</p>
+                            <p>Reach your weight goals with sustainable lifestyle changes, healthy eating habits, and professional medical guidance. We focus on long-term results, not quick fixes.</p>
                         </div>
                     </div>
                 </div>
@@ -169,10 +167,8 @@
                             <h2>Create a healthy 
                             life you love!</h2>
                         </div>
-                        <p class="pera-top mb-40">Almost before we knew it, we had left the ground</p>
-                        <p class="pera-bottom mb-30">Praesent porttitor, nulla vitae posuere iaculis, arcu nisl
-                            dignissim dolor, a pretium mi sem ut ipsum. Fusce
-                        fermentum. Pellentesque libero tortor, tincidunt et.</p>
+                        <p class="pera-top mb-40">Every patient deserves compassionate care</p>
+                        <p class="pera-bottom mb-30">Health Master is dedicated to providing trusted, affordable, and high-quality healthcare services for individuals and families. We believe every patient deserves compassionate care, personalized attention, and access to modern medical facilities.</p>
                         <div class="icon-about">
                          <img src="{% static 'assets/img/icon/about1.svg' %}" alt="" class=" mr-20">
                          <img src="{% static 'assets/img/icon/about2.svg' %}" alt="">
@@ -194,16 +190,16 @@
                         <div class="single-testimonial position-relative">
                             <div class="testimonial-caption">
                                 <img src="{% static 'assets/img/icon/quotes-sign.png' %}" alt="" class="quotes-sign">
-                                <p>"The automated process starts as soon as your clothe go into the machine. This site outcome is gleaming clothe. Placeholder text commonly used. In publishing and graphic.</p>
+                                <p>"Good healthcare begins with trust, compassion, and a commitment to every patient. Your well-being is always our highest priority."</p>
                             </div>
                             <!-- founder -->
                             <div class="testimonial-founder d-flex align-items-center">
-                                <div class="founder-img">
-                                    <img src="{% static 'assets/img/icon/testimonial.png' %}" alt="">
-                                </div>
+                                <!-- <div class="founder-img">
+                                    <img src="{% static 'Health_Master-main\static\assets\img\comment\comment_4.jpg' %}" alt="">
+                                </div> -->
                                 <div class="founder-text">
-                                    <span>Robart Brown</span>
-                                    <p>Creative designer at Colorlib</p>
+                                    <span>Harshita Upadhyay</span>
+                                    <p>Senior Physician</p>
                                 </div>
                             </div>
                         </div>
@@ -211,21 +207,20 @@
                         <div class="single-testimonial position-relative">
                             <div class="testimonial-caption">
                                 <img src="{% static 'assets/img/icon/quotes-sign.png' %}" alt="" class="quotes-sign">
-                                <p>"The automated process starts as soon as your clothe go into the machine. This site outcome is gleaming clothe. Placeholder text commonly used. In publishing and graphic.</p>
+                                <p>"We don't just treat illnesses—we care for people. Our mission is to help every patient live a healthier and happier life."</p>
                             </div>
                             <!-- founder -->
                             <div class="testimonial-founder d-flex align-items-center">
-                                <div class="founder-img">
-                                    <img src="{% static 'assets/img/icon/testimonial.png' %}" alt="">
-                                </div>
+                                <!-- <div class="founder-img">
+                                    <img src="{% static 'Health_Master-main\static\assets\img\comment\comment_4.jpg' %}" alt="">
+                                </div> -->
                                 <div class="founder-text">
-                                    <span>Robart Brown</span>
-                                    <p>Creative designer at Colorlib</p>
+                                    <span>Dr. Sarah Johnson</span>
+                                    <p>Medical Specialist</p>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <!-- Testimonial End -->
+                    </div>  <!-- Testimonial End -->
                 </div>
             </div>
         </div>
@@ -255,49 +250,41 @@
             </div>
         </div>
         <div class="row">
+               {% for blogs in blogs %}
+
             <div class="col-lg-4 col-md-6">
                 <div class="home-blog-single mb-40">
                     <div class="blog-img-cap">
-                        <div class="blog-img">
-                            <img src="{% static 'assets/img/gallery/blog1.png' %}" alt="">
-                        </div>
-                        <div class="blog-cap">
-                            <h3><a href="blog_details.html">Your daily meal plan</a></h3>
-                            <P>Praesent porttitor, nulla vitae posuere iaculis, arcu nisl dignissim dolor, a pretium mi 
-                            sem ut ipsum.</P>
-                        </div>
+
+                       <div class="blog_item_img">
+                                <img class="card-img rounded-0" src="{{blogs.image.url}}" alt="">
+                                <!-- <a href="#" class="blog_item_date"> -->
+                                    <p class="blog_item_date">{{blogs.date}}</p>
+                                    <!-- <p>Jan</p> -->
+                                <!-- </a> -->
+                            </div>
+                            <div class="blog_details">
+                                {% if user.is_authenticated %}
+                                <a class="d-inline-block" href="{% url 'blog_details' blogs.id %}">
+                                {% else %}
+                                <a class="d-inline-block" href="user">
+
+                                {% endif %}
+                                    <h2 class="blog-head" style="color: #2d2d2d;">{{blogs.title}}</h2>
+                                </a>
+                                <p>{{blogs.desc}}</p>
+                                <ul class="blog-info-link">
+                                    <li><a href="#"><i class="fa fa-user"></i>{{blogs.content_type}}</a></li>
+                                    <li><a href="#"><i class="fa fa-comments"></i> 03 Comments</a></li>
+                                </ul>
+                            </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="home-blog-single mb-40">
-                    <div class="blog-img-cap">
-                        <div class="blog-img">
-                            <img src="{% static 'assets/img/gallery/blog2.png' %}" alt="">
-                        </div>
-                        <div class="blog-cap">
-                            <h3><a href="blog_details.html">Food is a great source of  medicine</a></h3>
-                            <P>Praesent porttitor, nulla vitae posuere iaculis, arcu nisl dignissim dolor, a pretium mi 
-                            sem ut ipsum.</P>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="home-blog-single mb-40">
-                    <div class="blog-img-cap">
-                        <div class="blog-img">
-                            <img src="{% static 'assets/img/gallery/blog3.png' %}" alt="">
-                        </div>
-                        <div class="blog-cap">
-                            <h3><a href="blog_details.html">Everyday diet plan</a></h3>
-                            <P>Praesent porttitor, nulla vitae posuere iaculis, arcu nisl dignissim dolor, a pretium mi 
-                            sem ut ipsum.</P>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            {% empty %}
+                <p>No blogs available.</p>
+                            {% endfor %}
+
     </div>
 </section>
 <!-- Blog Area End -->
@@ -312,9 +299,17 @@
                         <div class="section-tittle mb-35">
                             <h2>100% satisfaction guaranteed.</h2>
                         </div>
-                        <p>Almost before we knew it, we had left the ground</p>
-                        <a href="about.html" class="border-btn">Make an Appointment</a>
-                    </div>
+                        <p>Your Health, Our Commitment</p>
+                          {% if user.is_authenticated %}
+                                <p class="header-right-btn f-right d-none d-lg-block ml-15"><h2>Hello, {{user.username}}</h2></p>
+                                <div class="header-right-btn f-right d-none d-lg-block ml-15">
+                                    <a href="logout" class="border-btn">Logout</a> 
+                                </div>               
+                                {% else %}
+                                <div class="header-right-btn f-right d-none d-lg-block ml-15">
+                        <a href="user" class="border-btn">Make an Appointment</a>
+                                </div>
+                                {% endif %}                    </div>
                 </div>
                 <div class="col-lg-6 col-md-12">
                     <!-- about-img -->
@@ -347,24 +342,24 @@
                                         <!-- Main-menu -->
                                         <div class="main-menu main-menu2">
                                             <nav> 
-                                                <ul>
-                                                    <li><a href="">Home</a></li>
-                                                    <li><a href="about.html">About</a></li>
-                                                    <li><a href="services.html">Services</a></li>
-                                                    <li><a href="blog.html">Blog</a></li>
-                                                    <li><a href="contact.html">Contact</a></li>
+                                                     <ul>
+                                                    <li><a href="/">Home</a></li>
+                                                    <li><a href="about">About</a></li>
+                                                    <li><a href="service">Services</a></li>
+                                                    <li><a href="blog">Blog</a></li>
+                                                    <li><a href="contact">Contact</a></li>
                                                 </ul>
                                             </nav>
                                         </div>
                                     </div>  
                                 </div>
-                            </d>
+                            
                             <!-- social -->
-                            <div class="footer-social mt-50">
-                                <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="https://bit.ly/sai4ull"><i class="fab fa-facebook-f"></i></a>
-                                <a href="#"><i class="fab fa-pinterest-p"></i></a>
-                            </div>
+                          <div class="footer-social mt-50">
+               <a href="http://instagram.com/harshitaupadhyay828/"><i class="fab fa-instagram"></i></a>
+               <a href="https://bit.ly/sai4ull"><i class="fab fa-facebook-f"></i></a>
+               <a href="http://pinterest.com"><i class="fab fa-pinterest-p"></i></a>
+             </div>
                         </div>
                     </div>
                     <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
@@ -374,23 +369,26 @@
                             </div>
                             <!-- Form -->
                             <div class="footer-form">
-                                <div id="mc_embed_signup">
-                                    <form target="_blank" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01" method="get" class="subscribe_form relative mail_part" novalidate="true">
-                                        <input type="email" name="EMAIL" id="newsletter-form-email" placeholder=" Email Address " class="placeholder hide-on-focus" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter your email'">
+                                <!-- <div id="mc_embed_signup"> -->
+                                    <form action="newsLetter" method="post" class="subscribe_form relative mail_part" >
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{{ request.path }}">
+                                        <input type="email" name="EMAIL"  placeholder=" Email Address " onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter your email'">
                                         <div class="form-icon">
-                                            <button type="submit" name="submit" id="newsletter-submit" class="email_icon newsletter-submit button-contactForm">
+                                            <button type="submit" name="submit" class="email_icon newsletter-submit button-contactForm">
                                                 Subscribe
                                             </button>
                                         </div>
                                         <div class="mt-10 info"></div>
                                     </form>
+                                        <div>
+                                            {% for mssg in messages %}
+                                            <h2>{{mssg}}</h2>
+                                            {% endfor %}
+                                        </div>
                                 </div>
                             </div>
-                            <div class="footer-tittle">
-                                <div class="footer-pera">
-                                    <p>Praesent porttitor, nulla vitae posuere iaculis, arcu nisl dignissim dolor, a pretium misem ut ipsum.</p>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -403,10 +401,8 @@
                     <div class="row">
                         <div class="col-xl-10 ">
                             <div class="footer-copy-right">
-                                <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                                  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-                                  <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-                              </div>
+                                <p>  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | <i class="fa fa-heart" aria-hidden="true"></i>
+</div>
                           </div>
                       </div>
                   </div>

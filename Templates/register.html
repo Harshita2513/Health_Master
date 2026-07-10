@@ -1,26 +1,82 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    <form action="register" method="post">
-        {% csrf_token %}
-        <input type="text" name="name" placeholder="Your name"> <br>
-        <input type="text" name="username" placeholder="Enter Username"> <br>
-        <input type="password" name="password" placeholder="Enter password"><br>
-        <input type="password" name="password2" placeholder="Re-enter password"><br>
-        <input type="email" name="email" placeholder="Enter Email id"> <br>
-        <input type="submit">    
 
-</form>
+<div class="container">
 
-<div>
+    <div class="left">
+        <h1>Create Account</h1>
+        <p>
+            Join our community and enjoy a seamless experience.
+            Create your account in just a few seconds.
+        </p>
+
+        <img src="{% static 'register.png' %}" alt="Register">
+    </div>
+
+    <div class="right">
+
+        <form action="register" method="POST">
+            {% csrf_token %}
+
+            <h2>Sign Up</h2>
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="name" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-at"></i>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password2" placeholder="Confirm Password" required>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+            <p class="login">
+                Already have an account?
+                <a href="login">Login</a>
+            </p>
+
+        </form>
+        <div>
     {% for mssg in messages %}
-    <h2>{{mssg}}</h2>
+   <p><h4>{{mssg}}</h4> </p> 
     {% endfor %}
 </div>
+
+    </div>
+
+</div>
+
 </body>
 </html>

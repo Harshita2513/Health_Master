@@ -92,6 +92,6 @@ def help(request) :
         messages.info(request, 'Query sent')
         print("Query accepted")
         # return redirect(request, '#contact')
-        return redirect('/#contact')
+        return redirect('/contact')
     else :
-        return redirect('/#contact')
+        return redirect('/contact')
